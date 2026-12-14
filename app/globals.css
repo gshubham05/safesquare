@@ -1,0 +1,41 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: light; }
+
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  @apply bg-ivory-100 text-ink font-sans antialiased;
+  overflow-x: hidden;
+}
+
+:focus-visible { outline: 3px solid #C9A24B; outline-offset: 2px; border-radius: 6px; }
+
+@layer components {
+  .container-x { @apply mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8; }
+  .btn {
+    @apply inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full px-6 text-[15px] font-semibold transition active:scale-[0.98];
+  }
+  .btn-gold { @apply bg-gradient-to-br from-gold-300 to-gold-500 text-emerald-950 shadow-luxe hover:brightness-105; }
+  .btn-dark { @apply bg-emerald-900 text-ivory-50 hover:bg-emerald-800; }
+  .btn-outline { @apply border border-gold-500 text-gold-300 hover:bg-white/5; }
+  .btn-outline-dark { @apply border border-emerald-900/30 text-emerald-900 hover:bg-emerald-900/5; }
+  .btn-wa { @apply bg-[#1FA855] text-white hover:brightness-110; }
+  .field {
+    @apply min-h-[48px] w-full rounded-xl border border-emerald-900/20 bg-white px-4 text-base text-ink placeholder:text-ink/40;
+  }
+  .eyebrow { @apply text-xs font-semibold uppercase tracking-[0.22em] text-gold-600; }
+  .h-display { @apply font-serif text-[2rem] leading-[1.1] sm:text-5xl lg:text-6xl; }
+  .h-section { @apply font-serif text-2xl sm:text-4xl; }
+}
+
+.reveal { opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+.prose-safe p { @apply mb-5 text-[17px] leading-8 text-ink/85; }
+.prose-safe h2 { @apply mb-3 mt-10 scroll-mt-24 font-serif text-2xl; }
