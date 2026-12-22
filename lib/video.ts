@@ -7,6 +7,12 @@ export function youtubeId(url: string): string {
   return m ? m[1] : "";
 }
 
+export function instagramEmbed(url: string): string {
+  const m = url.match(/instagram\.com\/(?:[\w.]+\/)?(reel|reels|p|tv)\/([\w-]+)/i);
+  if (!m) return "";
+  return `https://www.instagram.com/${m[1] === "reels" ? "reel" : m[1]}/${m[2]}/embed`;
+}
+
 export function platformOf(url: string): "youtube" | "instagram" {
   return /instagram\.com/i.test(url) ? "instagram" : "youtube";
 }

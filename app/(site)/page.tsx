@@ -3,7 +3,8 @@ import PropertyCard from "@/components/PropertyCard";
 import HeroMotion from "@/components/HeroMotion";
 import LeadForm from "@/components/LeadForm";
 import StickyBar from "@/components/StickyBar";
-import { getFeatured } from "@/lib/store";
+import { getFeatured, getVideos } from "@/lib/store";
+import VideoCard from "@/components/VideoCard";
 import { site } from "@/lib/config";
 
 const trust = [
@@ -15,7 +16,7 @@ const trust = [
 export const revalidate = 60;
 
 export default async function Home() {
-  const featured = await getFeatured(3);
+  const [featured, videos] = await Promise.all([getFeatured(3), getVideos(6)]);
   return (
     <>
       <section className="relative overflow-hidden bg-gradient-to-b from-emerald-950 via-emerald-900 to-emerald-800 text-ivory-50">
@@ -62,6 +63,29 @@ export default async function Home() {
           ))}
         </div>
       </section>
+
+      {videos.length > 0 && (
+        <section className="pb-12">
+          <div className="container-x mb-6 flex items-end justify-between">
+            <div>
+              <p className="eyebrow">Watch</p>
+              <h2 className="h-section mt-1">Land Tours &amp; Tips</h2>
+            </div>
+            <Link href="/videos" className="min-h-[44px] content-center text-sm font-semibold text-emerald-900 underline">All videos</Link>
+          </div>
+          <ul className="flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-3 [scrollbar-width:none] sm:px-6 lg:mx-auto lg:max-w-6xl lg:px-8 [&::-webkit-scrollbar]:hidden">
+            {videos.map((v) => (
+              <li key={v.id} className="w-[62vw] max-w-[240px] shrink-0 snap-start">
+                <VideoCard v={v} />
+              </li>
+            ))}
+          </ul>
+          <div className="container-x mt-4 flex flex-col gap-3 sm:flex-row">
+            <a href={site.instagram} target="_blank" rel="noopener noreferrer" className="btn btn-dark">Follow on Instagram</a>
+            <a href={site.youtube} target="_blank" rel="noopener noreferrer" className="btn btn-outline-dark">Subscribe on YouTube</a>
+          </div>
+        </section>
+      )}
 
       <section className="bg-emerald-950 py-12 text-ivory-50">
         <div className="container-x grid gap-8 lg:grid-cols-2 lg:items-center">

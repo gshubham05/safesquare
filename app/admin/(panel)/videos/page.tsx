@@ -1,6 +1,6 @@
 import { getVideos } from "@/lib/store";
 import { deleteVideo, saveVideo } from "@/lib/actions";
-import { ConfirmButton } from "@/components/AdminUi";
+import { ConfirmButton, ImageUploader } from "@/components/AdminUi";
 
 export default async function AdminVideos({ searchParams }: { searchParams: { error?: string } }) {
   const list = await getVideos();
@@ -19,6 +19,10 @@ export default async function AdminVideos({ searchParams }: { searchParams: { er
           <label htmlFor="v-url" className="mb-1 block text-sm font-medium">YouTube or Instagram link</label>
           <input id="v-url" name="url" type="url" inputMode="url" required className="field" placeholder="https://www.youtube.com/shorts/…" />
         </div>
+        <div>
+          <span className="mb-1 block text-sm font-medium">Thumbnail (automatic for YouTube; upload for Instagram)</span>
+          <ImageUploader />
+        </div>
         <button className="btn btn-gold w-full">Add video</button>
       </form>
 
@@ -26,6 +30,8 @@ export default async function AdminVideos({ searchParams }: { searchParams: { er
         {list.length === 0 && <li className="text-ink/60">No videos yet.</li>}
         {list.map((v) => (
           <li key={v.id} className="flex items-center gap-3 rounded-xl border border-emerald-900/10 bg-white p-3">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            {(v.thumbnail || v.ytId) && <img src={v.thumbnail || `https://i.ytimg.com/vi/${v.ytId}/hqdefault.jpg`} alt="" className="h-16 w-12 shrink-0 rounded-md object-cover" />}
             <div className="min-w-0 flex-1">
               <p className="truncate font-medium">{v.title}</p>
               <p className="truncate text-xs text-ink/60">{v.platform} · {v.url}</p>

@@ -123,7 +123,8 @@ export async function saveVideo(fd: FormData) {
   const title = str(fd, "title");
   if (!title || !/^https?:\/\//i.test(url)) redirect("/admin/videos?error=1");
   const platform = platformOf(url);
-  await VideoModel.create({ title, url, platform, ytId: platform === "youtube" ? youtubeId(url) : "" });
+  const thumbnail = lines(str(fd, "images").replace(/,/g, "\n"))[0] || "";
+  await VideoModel.create({ title, url, platform, ytId: platform === "youtube" ? youtubeId(url) : "", thumbnail });
   refresh();
   redirect("/admin/videos");
 }

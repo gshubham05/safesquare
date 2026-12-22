@@ -3,7 +3,7 @@ import { PropertyModel, PostModel, VideoModel, LeadModel } from "./models";
 import { properties as seedProps, posts as seedPosts, videos as seedVideos, type Property, type Post } from "./data";
 import { parseContent, youtubeId, platformOf } from "./video";
 
-export type Video = { id: string; title: string; platform: "youtube" | "instagram"; url: string; ytId: string };
+export type Video = { id: string; title: string; platform: "youtube" | "instagram"; url: string; ytId: string; thumbnail?: string };
 export type Lead = {
   id: string; kind: "callback" | "site-visit" | "sell-land"; name: string; phone: string;
   propertyTitle?: string; time?: string; interest?: string; location?: string; area?: string;
@@ -115,9 +115,9 @@ export async function getPost(slug: string): Promise<Post | null> {
   return d ? toPost(d) : null;
 }
 
-export async function getVideos(): Promise<Video[]> {
-  if (!(await useDb())) return seedVideos;
-  return (await VideoModel.find().sort({ createdAt: -1 }).limit(60).lean()).map((d) => lean<Video>(d));
+export async function getVideos(limit = 60): Promise<Video[]> {
+  if (!(await useDb())) return seedVideos.slice(0, limit);
+  return (await VideoModel.find().sort({ createdAt: -1 }).limit(limit).lean()).map((d) => lean<Video>(d));
 }
 
 export async function saveLead(data: Record<string, string | undefined>) {

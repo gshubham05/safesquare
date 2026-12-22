@@ -37,6 +37,7 @@ const VideoSchema = new Schema(
     url: { type: String, required: true, trim: true },
     platform: { type: String, enum: ["youtube", "instagram"], default: "youtube" },
     ytId: { type: String, default: "" },
+    thumbnail: { type: String, default: "" },
   },
   { timestamps: true }
 );
