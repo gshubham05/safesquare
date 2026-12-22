@@ -117,7 +117,7 @@ export async function getPost(slug: string): Promise<Post | null> {
 
 export async function getVideos(limit = 60): Promise<Video[]> {
   if (!(await useDb())) return seedVideos.slice(0, limit);
-  return (await VideoModel.find().sort({ createdAt: -1 }).limit(limit).lean()).map((d) => lean<Video>(d));
+  return (await VideoModel.find().select("-thumbData").sort({ createdAt: -1 }).limit(limit).lean()).map((d) => lean<Video>(d));
 }
 
 export async function saveLead(data: Record<string, string | undefined>) {

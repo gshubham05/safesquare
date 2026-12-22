@@ -38,6 +38,8 @@ const VideoSchema = new Schema(
     platform: { type: String, enum: ["youtube", "instagram"], default: "youtube" },
     ytId: { type: String, default: "" },
     thumbnail: { type: String, default: "" },
+    thumbData: { type: Buffer },
+    thumbType: { type: String, default: "" },
   },
   { timestamps: true }
 );

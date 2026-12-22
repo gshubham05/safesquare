@@ -8,6 +8,7 @@ import { PropertyModel, PostModel, VideoModel, LeadModel } from "./models";
 import { COOKIE, createSession, requireAdmin } from "./auth";
 import { properties as seedProps, posts as seedPosts, videos as seedVideos } from "./data";
 import { platformOf, sectionsToContent, slugify, youtubeId } from "./video";
+import { fetchInstagramThumb } from "./thumb";
 
 const str = (fd: FormData, k: string) => String(fd.get(k) ?? "").trim();
 const lines = (s: string) => s.split(/\r?\n|,/).map((x) => x.trim()).filter(Boolean);
@@ -124,9 +125,34 @@ export async function saveVideo(fd: FormData) {
   if (!title || !/^https?:\/\//i.test(url)) redirect("/admin/videos?error=1");
   const platform = platformOf(url);
   const thumbnail = lines(str(fd, "images").replace(/,/g, "\n"))[0] || "";
-  await VideoModel.create({ title, url, platform, ytId: platform === "youtube" ? youtubeId(url) : "", thumbnail });
+  const v = await VideoModel.create({ title, url, platform, ytId: platform === "youtube" ? youtubeId(url) : "", thumbnail });
+  if (platform === "instagram" && !thumbnail) {
+    const t = await fetchInstagramThumb(url);
+    if (t) {
+      v.thumbData = t.data;
+      v.thumbType = t.type;
+      v.thumbnail = `/api/thumb/${v.id}`;
+      await v.save();
+    }
+  }
   refresh();
   redirect("/admin/videos");
+}
+
+export async function refreshThumbnail(fd: FormData) {
+  await guard();
+  const v = await VideoModel.findById(str(fd, "id"));
+  if (v && v.platform === "instagram") {
+    const t = await fetchInstagramThumb(v.url);
+    if (t) {
+      v.thumbData = t.data;
+      v.thumbType = t.type;
+      v.thumbnail = `/api/thumb/${v.id}`;
+      await v.save();
+    }
+  }
+  refresh();
+  revalidatePath("/admin/videos");
 }
 
 export async function deleteVideo(fd: FormData) {

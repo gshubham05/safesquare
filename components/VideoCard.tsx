@@ -1,18 +1,14 @@
 "use client";
 import { useState } from "react";
-import { instagramEmbed } from "@/lib/video";
 
 type V = { id: string; title: string; platform: "youtube" | "instagram"; url: string; ytId: string; thumbnail?: string };
 
 export default function VideoCard({ v }: { v: V }) {
   const [play, setPlay] = useState(false);
   const yt = v.platform === "youtube" && !!v.ytId;
-  const ig = v.platform === "instagram" ? instagramEmbed(v.url) : "";
-  const canEmbed = yt || !!ig;
+  const canEmbed = yt; // Instagram opens in Instagram (its embed has no clean player)
   const thumb = v.thumbnail || (yt ? `https://i.ytimg.com/vi/${v.ytId}/hqdefault.jpg` : "");
-  const src = yt
-    ? `https://www.youtube-nocookie.com/embed/${v.ytId}?autoplay=1&playsinline=1&rel=0`
-    : ig;
+  const src = `https://www.youtube-nocookie.com/embed/${v.ytId}?autoplay=1&playsinline=1&rel=0`;
 
   return (
     <div className="overflow-hidden rounded-2xl border border-emerald-900/10 bg-white shadow-luxe">

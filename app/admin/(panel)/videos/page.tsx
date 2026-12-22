@@ -1,5 +1,5 @@
 import { getVideos } from "@/lib/store";
-import { deleteVideo, saveVideo } from "@/lib/actions";
+import { deleteVideo, refreshThumbnail, saveVideo } from "@/lib/actions";
 import { ConfirmButton, ImageUploader } from "@/components/AdminUi";
 
 export default async function AdminVideos({ searchParams }: { searchParams: { error?: string } }) {
@@ -20,7 +20,7 @@ export default async function AdminVideos({ searchParams }: { searchParams: { er
           <input id="v-url" name="url" type="url" inputMode="url" required className="field" placeholder="https://www.youtube.com/shorts/…" />
         </div>
         <div>
-          <span className="mb-1 block text-sm font-medium">Thumbnail (automatic for YouTube; upload for Instagram)</span>
+          <span className="mb-1 block text-sm font-medium">Thumbnail (optional: fetched automatically from the link)</span>
           <ImageUploader />
         </div>
         <button className="btn btn-gold w-full">Add video</button>
@@ -36,6 +36,12 @@ export default async function AdminVideos({ searchParams }: { searchParams: { er
               <p className="truncate font-medium">{v.title}</p>
               <p className="truncate text-xs text-ink/60">{v.platform} · {v.url}</p>
             </div>
+            {v.platform === "instagram" && (
+              <form action={refreshThumbnail}>
+                <input type="hidden" name="id" value={v.id} />
+                <button className="min-h-[44px] px-2 text-xs font-medium text-emerald-900 underline">Refresh thumb</button>
+              </form>
+            )}
             <form action={deleteVideo}>
               <input type="hidden" name="id" value={v.id} />
               <ConfirmButton message="Remove this video?" className="min-h-[44px] px-3 text-sm font-medium text-red-700">Delete</ConfirmButton>
